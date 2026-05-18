@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop — Joyhaus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-pagina="magazin">
+
+  <header class="antet">
+    <nav class="navBara">
+      <a href="index.html" class="navLogo"><span class="navMarca"></span>Joyhaus</a>
+      <div class="navMeniu">
+<a href="index.html" class="navLink">Home</a>
+        <a href="shop.html" class="navLink">Shop</a>
+        <a href="about.html" class="navLink">About</a>
+        <a href="contact.html" class="navLink">Contact</a>
+        <a href="shop.html" class="navMobilCta">Shop now <span class="navSageata"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></a>
+      </div>
+      <div class="navCautare">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="navSearch" placeholder="Search toys…" autocomplete="off">
+      </div>
+            <div class="navActiuni">
+        <a href="account.html" class="navIcona" aria-label="Account"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg></a>
+        <a href="cart.html" class="navIcona" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+          </svg><span class="numarCos">0</span></a>
+        <a href="shop.html" class="btnNav">Shop now <span class="navSageata"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg></span></a>
+        <button class="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="sectiune sClara sIngusta">
+    <div class="cutie">
+      <div class="shopControls">
+        <button class="btnFiltreToggle" id="filtreToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Filters
+        </button>
+      </div>
+      <div class="layoutMagazin">
+        <aside class="sidebar">
+          <div class="sidebarBloc">
+            <div class="sidebarTitlu">Categories</div>
+            <div id="catFilters"></div>
+          </div>
+          <div class="sidebarBloc">
+            <div class="sidebarTitlu">Price</div>
+            <input type="range" id="priceRange" min="0" max="200" value="200" style="width: 100%;accent-color: #0e1320;cursor: pointer;margin: 8px 0 6px">
+            <div class="afisajPret"><span>$0</span><span id="priceLabel">$200</span></div>
+          </div>
+          <div class="sidebarBloc">
+            <div class="sidebarTitlu">Age</div>
+            <select id="ageFilter" style="width:100%">
+              <option value="all">All ages</option>
+              <option value="0-3">0–3 years</option>
+              <option value="4-7">4–7 years</option>
+              <option value="8-12">8–12 years</option>
+              <option value="13+">13+ years</option>
+            </select>
+          </div>
+          <div class="sidebarBloc">
+            <button class="btn btnF btnPlin" id="resetAllBtn">Reset filters</button>
+          </div>
+        </aside>
+        
+        <div>
+          <div class="magazinSus">
+            <span id="productCount" style="font-family: 'JetBrains Mono', monospace;font-size: .8rem;color: rgba(14,19,32,.55);letter-spacing: .04em">Loading…</span>
+            <select class="sortare" id="sortSelect">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="popular">Most Popular</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div class="gridProduse" id="productsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="cutie">
+      <h2 class="footerH">Little steps,<br>big dreams</h2>
+      <div class="footerSociale">
+        <a href="#" class="footerSocial">Instagram <span class="navSageata"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg></span></a><a href="#" class="footerSocial">YouTube <span class="navSageata"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg></span></a><a href="#" class="footerSocial">TikTok <span class="navSageata"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg></span></a><a href="#" class="footerSocial">Pinterest <span class="navSageata"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg></span></a>
+      </div>
+      <div class="footerBot"><span>© 2026 Joyhaus · Ialoveni, MD</span><span>Privacy · Terms · Cookies</span></div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
